@@ -1,0 +1,9 @@
+Model,Type,Target,Test Days,RMSE,MAE,MAPE (%),Interval,Notes
+"ARIMA(9,1,4)",Statistical,Close Price,30,0.2369,0.0768,0.6,✗,⚠️ 30-day stable window — not comparable to 247-day ML test
+"GARCH(1,1)",Statistical,Log Returns,—,0.0292,0.0292,N/A,✓ (volatility),"Volatility model — log-return scale, not price"
+Prophet (CV-tuned),Decomposition,Close Price,247,2.5792,2.1938,6.7,✓ (95% CI),changepoint_prior_scale=0.3 via CV
+XGBoost (log-returns),Machine Learning,Close Price,247,2.3961,1.8072,5.46,✗,Stationary target; SHAP explainability
+XGBoost (walk-forward),Machine Learning,Close Price,247,0.8592,0.3513,1.42,✗,Most realistic — expanding window across all regimes
+XGBoost (quantile Q50),Machine Learning,Close Price,247,0.871,0.6576,1.99,"✓ (80% PI, cov=100%)",Direct price target — avoids cumsum distortion
+LSTM (v3),Deep Learning,Close Price,247,1.0873,0.8286,2.51,✗,"v3: halved capacity, dropout=0.35, L2=5e-4"
+⭐ Ensemble (XGB-WF + LSTM),Ensemble,Close Price,247,0.5154,0.4137,1.27,✗,"Inv-RMSE weights: XGB-WF=0.56, LSTM=0.44 | 247-day test, full depreciation cycle"
